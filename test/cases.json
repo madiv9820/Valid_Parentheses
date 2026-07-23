@@ -1,0 +1,242 @@
+[
+  {
+    "title": "🌱 Simple Bracket Pair",
+    "input": {
+      "s": "()"
+    },
+    "output": true,
+    "description": "✅ Checks a basic parenthesis pair where opening and closing brackets match perfectly."
+  },
+  {
+    "title": "🎉 Multiple Happy Pairs",
+    "input": {
+      "s": "()[]{}"
+    },
+    "output": true,
+    "description": "✨ Validates multiple independent bracket pairs that are correctly matched."
+  },
+  {
+    "title": "💔 Mismatched Partners",
+    "input": {
+      "s": "(]"
+    },
+    "output": false,
+    "description": "❌ Detects when an opening bracket is closed by the wrong bracket type."
+  },
+  {
+    "title": "🪆 Perfect Nested Brackets",
+    "input": {
+      "s": "([])"
+    },
+    "output": true,
+    "description": "🏰 Confirms deeply nested brackets that close in the correct reverse order."
+  },
+  {
+    "title": "💥 Broken Nesting Order",
+    "input": {
+      "s": "([)]"
+    },
+    "output": false,
+    "description": "⚠️ Identifies brackets that have matching pairs but violate the correct closing sequence."
+  },
+  {
+    "title": "🚫 Lonely Closing Bracket",
+    "input": {
+      "s": ")"
+    },
+    "output": false,
+    "description": "🔍 Rejects a closing bracket that appears without a corresponding opening bracket."
+  },
+  {
+    "title": "📦 Unfinished Bracket Journey",
+    "input": {
+      "s": "((("
+    },
+    "output": false,
+    "description": "❌ Detects unmatched opening brackets that never find their closing partners."
+  },
+  {
+    "title": "🏰 Complex Nested Structure",
+    "input": {
+      "s": "{[()]}"
+    },
+    "output": true,
+    "description": "✨ Validates a multi-level nested bracket structure with perfect ordering."
+  },
+  {
+    "title": "⚔️ Almost Valid But Not Quite",
+    "input": {
+      "s": "{[(])}"
+    },
+    "output": false,
+    "description": "💔 Finds incorrect nesting where brackets close before their inner pairs are completed."
+  },
+  {
+    "title": "🎯 Single Character Challenge",
+    "input": {
+      "s": "["
+    },
+    "output": false,
+    "description": "🔎 Handles the smallest invalid case with an unmatched opening bracket."
+  },
+  {
+    "title": "🌟 Empty Pair Combination",
+    "input": {
+      "s": "()"
+    },
+    "output": true,
+    "description": "✅ Confirms the smallest valid bracket combination with one matching pair."
+  },
+  {
+    "title": "🎭 Mixed Bracket Parade",
+    "input": {
+      "s": "({[]})"
+    },
+    "output": true,
+    "description": "✨ Validates multiple bracket types nested in a perfectly balanced order."
+  },
+  {
+    "title": "🧱 Deep Nested Fortress",
+    "input": {
+      "s": "{[({})]}"
+    },
+    "output": true,
+    "description": "🏰 Tests a deeply nested structure where every bracket closes correctly."
+  },
+  {
+    "title": "🔄 Repeated Valid Cycles",
+    "input": {
+      "s": "()()()"
+    },
+    "output": true,
+    "description": "🎯 Checks multiple sequential bracket pairs without nesting."
+  },
+  {
+    "title": "📚 Long Balanced Sequence",
+    "input": {
+      "s": "((()))"
+    },
+    "output": true,
+    "description": "✅ Verifies multiple layers of nested parentheses closing in reverse order."
+  },
+  {
+    "title": "⚡ Immediate Mismatch",
+    "input": {
+      "s": "(["
+    },
+    "output": false,
+    "description": "❌ Detects unfinished nesting with missing closing brackets."
+  },
+  {
+    "title": "🔥 Wrong Closing Sequence",
+    "input": {
+      "s": "{]"
+    },
+    "output": false,
+    "description": "💔 Identifies incorrect closing brackets that do not match their opener."
+  },
+  {
+    "title": "🌀 Crossing Brackets",
+    "input": {
+      "s": "[(])"
+    },
+    "output": false,
+    "description": "⚠️ Detects crossing bracket patterns that break nesting rules."
+  },
+  {
+    "title": "🚪 Extra Closing Door",
+    "input": {
+      "s": "())"
+    },
+    "output": false,
+    "description": "🚫 Finds additional closing brackets without matching opening brackets."
+  },
+  {
+    "title": "🎈 Extra Opening Door",
+    "input": {
+      "s": "(()"
+    },
+    "output": false,
+    "description": "🔍 Detects remaining opening brackets that were never closed."
+  },
+  {
+    "title": "🪄 Alternating Bracket Types",
+    "input": {
+      "s": "({})[]"
+    },
+    "output": true,
+    "description": "✨ Validates a combination of nested and independent bracket groups."
+  },
+  {
+    "title": "💣 Almost Perfect Nesting",
+    "input": {
+      "s": "({[}])"
+    },
+    "output": false,
+    "description": "❌ Rejects a nearly balanced structure with an incorrect inner closure."
+  },
+  {
+    "title": "🏗️ Maximum Small Nesting",
+    "input": {
+      "s": "[({})]"
+    },
+    "output": true,
+    "description": "✅ Confirms proper nesting with all three bracket families."
+  },
+  {
+    "title": "🌪️ Random Invalid Pattern",
+    "input": {
+      "s": "{[(])}"
+    },
+    "output": false,
+    "description": "⚠️ Detects invalid ordering despite having matching bracket characters."
+  },
+  {
+    "title": "🧩 Only Square Brackets",
+    "input": {
+      "s": "[[]]"
+    },
+    "output": true,
+    "description": "✅ Checks nested square brackets with correct matching order."
+  },
+  {
+    "title": "🧩 Only Curly Brackets",
+    "input": {
+      "s": "{{}}"
+    },
+    "output": true,
+    "description": "✅ Validates nested curly brackets closing correctly."
+  },
+  {
+    "title": "🧩 Only Parentheses",
+    "input": {
+      "s": "((()))"
+    },
+    "output": true,
+    "description": "✅ Confirms multiple nested parentheses are properly balanced."
+  },
+  {
+    "title": "🚨 Starts With Closure",
+    "input": {
+      "s": "}{"
+    },
+    "output": false,
+    "description": "❌ Rejects a sequence beginning with an unmatched closing bracket."
+  },
+  {
+    "title": "🌌 Large Balanced Pattern",
+    "input": {
+      "s": "({[]})({[]})"
+    },
+    "output": true,
+    "description": "🚀 Tests repeated complex balanced structures in a single string."
+  },
+  {
+    "title": "☠️ Large Broken Pattern",
+    "input": {
+      "s": "({[]})({[)]}"
+    },
+    "output": false,
+    "description": "💥 Detects invalid nesting inside a longer bracket sequence."
+  }
+]
