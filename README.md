@@ -114,3 +114,163 @@ The journey is successful only if:
 Only then can the magical kingdom declare the string ***valid***. ✨🏰
 
 ---
+### 🥞 Approach: Stack-Based Bracket Matching — The Bracket Guardian 🛡️✨
+#### 🌟 Intuition
+Imagine a magical bracket kingdom 🏰 where every opening bracket starts a promise:
+- **`(`** promises to find **`)`**
+- **`[`** promises to find **`]`**
+- **`{`** promises to find **`}`**
+
+But there is one golden rule of the kingdom:
+> ***The last bracket that enters must be the first one to leave. 🔄***
+
+For example: **`({[]})`** <br>
+The journey begins: **`Open ( Open { Open [ Close ] Close } Close )`** <br>
+The innermost bracket **`[`** must be completed before **`{`**, and **`{`** must be completed before **`(`**. <br>
+This behavior perfectly matches a **Stack 📚** because a stack follows:
+> ***LIFO (Last In → First Out)***
+
+Like a stack of plates 🍽️:
+- The last plate placed on top is the first plate removed.
+- The last opened bracket should be the first bracket closed.
+
+#### 🧠 Core Idea
+We maintain a stack that stores all the **unmatched opening brackets**. <br>
+While scanning the string:
+
+**🟢 When we see an opening bracket:**
+
+We place it into the stack because it is waiting for its matching partner.
+
+**Example :** **`Input: "({"`** <br>
+**Stack journey :** **`[ --> ( --> { --> ]`** <br>
+The stack remembers the order of unfinished brackets.
+
+**🔴 When we see a closing bracket:**
+
+We check:
+1. Is there any opening bracket available?
+    - If not → invalid ❌
+2. Does the latest opening bracket match this closing bracket?
+    - If yes → remove it from the stack ✅
+    - If no → invalid ❌
+
+**Example :** **`Input: "([])"`** <br>
+**Processing :** <br>
+**- `( -> Stack: [ ( ]`** <br>
+**- `[ -> Stack: [ (, [ ]`** <br>
+**- `] Match found! Stack: [ ( ]`** <br>
+**- `) Match found! Stack: [ ]`**
+
+Everything is perfectly balanced 🎯
+
+#### 🚀 Algorithm Steps
+**Step 1️⃣ — Create an Empty Stack** <br>
+Create a stack to store opening brackets. <br>
+**`bracket_stack = []`**
+
+**Step 2️⃣ — Traverse Each Character** <br>
+Visit every bracket in the string one by one. <br>
+**`for each bracket in string:`**
+
+**Step 3️⃣ — Handle Opening Brackets** <br>
+If the current bracket is: **`(`, `{`, `[`**, push it into the stack. <br>
+**Example :** **`Input: "{["`** <br>
+**Stack:** **`stack< { [ >`**
+
+**Step 4️⃣ — Handle Closing Brackets** <br>
+If the current bracket is: **`)`, `}`, `]`**, perform validation. <br>
+- **Case 1: Stack is Empty 🚨** <br>
+There is no opening bracket to match. <br>
+**Example : `Input: ")"`**, Invalid because nothing opened before closing. <br>
+**Return : `False`**
+
+- **Case 2: Compare With Latest Opening Bracket 🔍** <br>
+Look at the top of the stack. <br>
+**Example : `Input: (]`** <br>
+**Stack:** **`stack< ( >`** <br>
+**Current closing bracket: `]`** <br>
+**Expected: `)`**, Mismatch detected ❌ <br>
+**Return: `False`**
+
+- **Case 3: Matching Pair Found ✅** <br>
+Remove the opening bracket from the stack. <br>
+**Example : `Input: ()`** <br>
+**Stack before : `stack< >`** <br>
+**After matching: `[]`**
+
+**Step 5️⃣ — Check Remaining Brackets** <br>
+After processing the entire string:
+- Empty stack → all brackets matched ✅
+- Non-empty stack → some brackets never closed ❌
+
+**Example: `Input: (((`** <br>
+**Remaining stack: `stack< ( ( ( >`**, Invalid <br> 
+**Return: `False`**
+
+#### 📝 Pseudocode
+```
+FUNCTION isValid(string):
+
+    CREATE empty stack
+
+    FOR each bracket in string:
+
+        IF bracket is an opening bracket:
+            PUSH bracket into stack
+
+        ELSE:
+
+            IF stack is empty:
+                RETURN false
+
+            top_bracket = stack top element
+
+            REMOVE top element from stack
+
+            IF bracket does not match top_bracket:
+                RETURN false
+
+
+    IF stack is not empty:
+        RETURN false
+
+    RETURN true
+```
+
+#### ⏱️ Complexity Analysis
+- **🕒 Time Complexity: `O(n)`** <br>
+    Where **`n`** is the length of the string. <br>
+    Why?
+    - We visit each bracket exactly once.
+    - Each bracket is pushed into or removed from the stack only once.
+
+    **Example: `s = "({[]})"`** <br>
+    **6 characters → 6 operations.** 
+    
+    Therefore: **`O(n)`**
+
+- **💾 Space Complexity: `O(n)`** <br>
+    In the worst case, all characters are opening brackets. <br>
+    **Example: `s = "((((("`** <br>
+    The stack stores every bracket: **`stack < ( ( ( ( ( >`** 
+
+    Therefore: **`O(n)`**
+
+#### 🏆 Why This Approach Is Powerful
+- ✨ Natural Fit: The problem follows a Last-In-First-Out pattern, exactly like a stack.
+- ⚡ Efficient: No unnecessary comparisons or repeated scanning.
+- 🧩 Handles All Cases: 
+    - Correct nesting ✅
+    - Wrong bracket type ❌
+    - Missing closing bracket ❌
+    - Extra closing bracket ❌
+
+#### 🎯 Final Takeaway
+The stack acts as a ***guardian of bracket order*** 🛡️. <br>
+Every opening bracket enters the kingdom and waits patiently.
+Every closing bracket must prove it belongs with the latest waiting bracket. <br>
+Only when every bracket finds its perfect partner does the kingdom declare: <br> 
+✨ "***The bracket sequence is valid!***" 🏰✅
+
+---
